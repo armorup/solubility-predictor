@@ -30,3 +30,8 @@ backend/model.pkl
 *.pkl
 __pycache__/
 .venv/
+
+start_backend.sh
+start_frontend.sh
+
+.claude

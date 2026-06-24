@@ -9,14 +9,15 @@ df2 = pd.read_csv("data/esol2.csv")
 df3 = pd.read_csv("data/esol3.csv")
 
 df = pd.concat([df1, df2, df3], ignore_index=True)
+df = df[["SMILES", "measured log(solubility:mol/L)"]]
 df = df.drop_duplicates()
 
 X = []
 y = []
 
-for i in range(len(df)):
-    smiles = df["SMILES"][i]
-    sol = df["measured log(solubility:mol/L)"][i]
+for _, row in df.iterrows():
+    smiles = row["SMILES"]
+    sol = row["measured log(solubility:mol/L)"]
     features = featurize(smiles)
     if features is not None:
         X.append(features)
@@ -25,7 +26,7 @@ for i in range(len(df)):
         continue
 
 # Train the model
-model = RandomForestRegressor(n_estimators=500, random_state=42, max_depth=None)
+model = RandomForestRegressor(n_estimators=500, random_state=42, max_depth=15)
 model.fit(X, y)
 
 # Save model weights

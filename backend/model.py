@@ -14,7 +14,6 @@ def featurize(smiles):
         features.append(Descriptors.MolWt(mol))  # Molecular weight
         features.append(Descriptors.NumHDonors(mol))  # Number of hydrogen bond donors
         features.append(Descriptors.NumHAcceptors(mol))  # Number of hydrogen bond acceptors
-        features.append(Descriptors.MolLogP(mol)) # LogP
         features.append(Descriptors.MolLogP(mol))  # Hydrophobicity
         features.append(Descriptors.RingCount(mol))  # Number of rings
         features.append(Descriptors.NumRotatableBonds(mol))  # Number of rotatable bonds
